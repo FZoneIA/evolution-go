@@ -14,6 +14,9 @@ RUN go mod download
 # Copiar o restante do código
 COPY . .
 
+# Testes da correcao do reconectar (cliente preso): se falharem, o build para.
+RUN CGO_ENABLED=1 go test -count=1 -run TestReconnect ./pkg/instance/service/
+
 ARG VERSION=dev
 RUN CGO_ENABLED=1 go build -ldflags "-X main.version=${VERSION}" -o server ./cmd/evolution-go
 
